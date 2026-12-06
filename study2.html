@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title> Study Tracker</title>
+<title>Navy Study Tracker</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -13,8 +13,8 @@ body {
     margin: 0;
     padding: 30px 15px;
     font-family: Arial, sans-serif;
-    background: #f4f8ff;
-    color: #304766;
+    background: #f3f6fc;
+    color: #263b5b;
 }
 
 .container {
@@ -33,13 +33,13 @@ h1 { font-size: 27px; margin: 5px 0; }
 h2 { font-size: 23px; }
 
 .subtitle, .muted {
-    color: #8297b3;
+    color: #8493aa;
     font-size: 13px;
 }
 
 .panel {
     background: white;
-    border: 1px solid #dce8f7;
+    border: 1px solid #dce4f0;
     border-radius: 18px;
     padding: 20px;
     margin-bottom: 15px;
@@ -47,14 +47,14 @@ h2 { font-size: 23px; }
 
 .timer {
     text-align: center;
-    background: #eaf2ff;
+    background: #e9eff8;
     padding: 30px 20px;
 }
 
 #clock {
     font-size: 48px;
     font-weight: bold;
-    color: #5b91d1;
+    color: #29466f;
     margin: 20px 0;
 }
 
@@ -73,18 +73,18 @@ button:disabled {
 }
 
 button:focus-visible {
-    outline: 3px solid #5b91d1;
+    outline: 3px solid #29466f;
     outline-offset: 3px;
 }
 
 #start {
-    background: #5b91d1;
+    background: #29466f;
     color: white;
 }
 
 #stop {
-    background: #dce8f7;
-    color: #456b9c;
+    background: #dce5f1;
+    color: #344f75;
 }
 
 .buttons {
@@ -104,7 +104,7 @@ button:focus-visible {
 
 .stat {
     background: white;
-    border: 1px solid #dce8f7;
+    border: 1px solid #dce4f0;
     border-radius: 15px;
     padding: 15px;
 }
@@ -117,7 +117,7 @@ button:focus-visible {
 
 .progress-bar {
     height: 12px;
-    background: #e3edf9;
+    background: #e1e8f2;
     border-radius: 20px;
     overflow: hidden;
     margin: 15px 0;
@@ -126,7 +126,7 @@ button:focus-visible {
 #progress {
     height: 100%;
     width: 0%;
-    background: #a9c9ee;
+    background: #8fa9cc;
     transition: width .4s, background .4s;
 }
 
@@ -134,7 +134,7 @@ button:focus-visible {
     display: flex;
     justify-content: space-between;
     padding: 12px 0;
-    border-bottom: 1px solid #e5edf7;
+    border-bottom: 1px solid #e5eaf2;
     font-size: 13px;
 }
 
@@ -147,7 +147,7 @@ button:focus-visible {
 
 .reset {
     background: transparent;
-    color: #8297b3;
+    color: #8493aa;
     text-decoration: underline;
     padding: 5px;
     font-size: 12px;
@@ -156,8 +156,8 @@ button:focus-visible {
 .calendar-button {
     width: 100%;
     margin-top: 15px;
-    background: #dceaff;
-    color: #456b9c;
+    background: #dce5f1;
+    color: #344f75;
 }
 
 .hidden { display: none !important; }
@@ -180,8 +180,8 @@ button:focus-visible {
 
 .month-navigation button {
     padding: 9px 13px;
-    background: #e1ecfa;
-    color: #456b9c;
+    background: #e1e8f2;
+    color: #344f75;
 }
 
 #monthTitle {
@@ -200,7 +200,7 @@ button:focus-visible {
 .weekday {
     text-align: center;
     font-size: 11px;
-    color: #8297b3;
+    color: #8493aa;
     padding: 8px 0;
     font-weight: bold;
 }
@@ -208,7 +208,7 @@ button:focus-visible {
 .day {
     min-width: 0;
     min-height: 76px;
-    border: 1px solid #dce5f0;
+    border: 1px solid #dce4f0;
     border-radius: 10px;
     background: white;
     padding: 7px 3px;
@@ -225,7 +225,7 @@ button:focus-visible {
 }
 
 .day.today {
-    border: 2px solid #5b91d1;
+    border: 2px solid #29466f;
 }
 
 .day-number {
@@ -256,7 +256,7 @@ button:focus-visible {
     align-items: center;
     gap: 5px;
     font-size: 11px;
-    color: #647f9f;
+    color: #647792;
 }
 
 .legend-color {
@@ -266,13 +266,13 @@ button:focus-visible {
 }
 
 .back-button {
-    background: #dceaff;
-    color: #456b9c;
+    background: #dce5f1;
+    color: #344f75;
     margin-bottom: 15px;
 }
 
 .month-summary {
-    background: #eaf2ff;
+    background: #e9eff8;
     padding: 15px;
     border-radius: 13px;
     margin-bottom: 20px;
@@ -411,32 +411,32 @@ button:focus-visible {
         <div class="calendar-legend">
 
             <div class="legend-item">
-                <span class="legend-color" style="background:white;border:1px solid #dce5f0"></span>
+                <span class="legend-color" style="background:white;border:1px solid #dce4f0"></span>
                 No studying
             </div>
 
             <div class="legend-item">
-                <span class="legend-color" style="background:#dceaff"></span>
+                <span class="legend-color" style="background:#e3ebf7"></span>
                 Light
             </div>
 
             <div class="legend-item">
-                <span class="legend-color" style="background:#c8def7"></span>
+                <span class="legend-color" style="background:#c5d4e9"></span>
                 Soft
             </div>
 
             <div class="legend-item">
-                <span class="legend-color" style="background:#91b9e8"></span>
+                <span class="legend-color" style="background:#8fa9cc"></span>
                 Medium
             </div>
 
             <div class="legend-item">
-                <span class="legend-color" style="background:#6f9fd8"></span>
+                <span class="legend-color" style="background:#526f9d"></span>
                 Deep
             </div>
 
             <div class="legend-item">
-                <span class="legend-color" style="background:#3e70b3"></span>
+                <span class="legend-color" style="background:#29466f"></span>
                 Dark
             </div>
 
@@ -615,23 +615,23 @@ function stopTimer() {
 }
 
 
-// BLUE COLOR LEVELS
+// NAVY BLUE COLOR LEVELS
 
 function getBlue(seconds) {
 
     if (seconds < 1800)
-        return ["#dceaff", "Light blue", "#eaf2ff"];
+        return ["#e3ebf7", "Light blue", "#edf2f9"];
 
     if (seconds < 3600)
-        return ["#c8def7", "Soft blue", "#e1edfc"];
+        return ["#c5d4e9", "Soft blue", "#e4ebf5"];
 
     if (seconds < 7200)
-        return ["#91b9e8", "Medium blue", "#d5e6fa"];
+        return ["#8fa9cc", "Medium blue", "#d5e0ef"];
 
     if (seconds < 10800)
-        return ["#6f9fd8", "Deep blue", "#c4dcf5"];
+        return ["#526f9d", "Deep blue", "#c4d1e4"];
 
-    return ["#3e70b3", "Dark blue", "#b2cff0"];
+    return ["#29466f", "Dark blue", "#b4c4dc"];
 
 }
 
@@ -659,7 +659,7 @@ function updateDisplay() {
         blue[2];
 
     document.getElementById("clock").style.color =
-        blue[0];
+        "#29466f";
 
     document.getElementById("progress").style.background =
         blue[0];
@@ -850,7 +850,7 @@ function getDayTotal(dateKey) {
 
     }
 
-    // Include the active session for today
+    // INCLUDE ACTIVE SESSION FOR TODAY
 
     if (dateKey === today && running) {
 
@@ -981,7 +981,7 @@ function renderCalendar() {
             time.className = "day-time";
 
             time.style.color =
-                seconds >= 7200 ? "white" : "#304766";
+                seconds >= 7200 ? "white" : "#263b5b";
 
             time.textContent = readableTime(seconds);
 
