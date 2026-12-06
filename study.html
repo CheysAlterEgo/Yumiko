@@ -1,0 +1,520 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pink Study Tracker ♡</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 15px;
+    font-family: Arial, sans-serif;
+    background: #fff7fa;
+    color: #713d52;
+}
+
+.container {
+    max-width: 550px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: 27px;
+    margin: 5px 0;
+}
+
+.subtitle, .muted {
+    color: #a77e90;
+    font-size: 13px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #f3dce6;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.timer {
+    text-align: center;
+    background: #fff0f5;
+    padding: 30px 20px;
+}
+
+#clock {
+    font-size: 48px;
+    font-weight: bold;
+    color: #d8789b;
+    margin: 20px 0;
+}
+
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 13px 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#start {
+    background: #d8789b;
+    color: white;
+}
+
+#stop {
+    background: #f3dce6;
+    color: #8e526c;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.buttons button {
+    flex: 1;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.stat {
+    background: white;
+    border: 1px solid #f3dce6;
+    border-radius: 15px;
+    padding: 15px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 23px;
+    margin-top: 8px;
+}
+
+.progress-bar {
+    height: 12px;
+    background: #f4e4eb;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+#progress {
+    height: 100%;
+    width: 0%;
+    background: #e9afc5;
+    transition: width 0.4s, background 0.4s;
+}
+
+.session {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #f3e4ea;
+    font-size: 13px;
+}
+
+.session:last-child {
+    border-bottom: none;
+}
+
+.guide {
+    font-size: 13px;
+    line-height: 2;
+}
+
+.reset {
+    background: transparent;
+    color: #a77e90;
+    text-decoration: underline;
+    padding: 5px;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <div>
+        <div class="subtitle">YOUR LITTLE STUDY SPACE</div>
+        <h1>study tracker ♡</h1>
+    </div>
+    <div style="text-align:right">
+        <div class="subtitle">TODAY</div>
+        <div id="date"></div>
+    </div>
+</header>
+
+<section class="panel timer" id="hero">
+    <div id="status" class="muted">Ready when you are</div>
+
+    <div id="clock">00:00:00</div>
+
+    <div class="muted">Total study time today</div>
+
+    <div class="buttons" style="margin-top:20px">
+        <button id="start">▶ Start studying</button>
+        <button id="stop" disabled>■ Stop</button>
+    </div>
+
+    <p class="muted" id="notice">
+        Every session adds to your daily total.
+    </p>
+</section>
+
+<section class="panel">
+    <div style="display:flex;justify-content:space-between">
+        <strong>Today's progress</strong>
+        <span id="level">Light pink</span>
+    </div>
+
+    <h2 id="total">0 min</h2>
+
+    <div class="progress-bar">
+        <div id="progress"></div>
+    </div>
+
+    <div class="muted">
+        Daily goal: 2 hours
+    </div>
+</section>
+
+<div class="stats">
+    <div class="stat">
+        <div class="muted">Study sessions</div>
+        <strong id="count">0</strong>
+    </div>
+
+    <div class="stat">
+        <div class="muted">Longest session</div>
+        <strong id="longest">0 min</strong>
+    </div>
+</div>
+
+<section class="panel">
+    <strong>Today's sessions ♡</strong>
+    <div id="sessions" style="margin-top:12px">
+        <p class="muted">No study sessions yet.</p>
+    </div>
+</section>
+
+<section class="panel">
+    <strong>Pink progress guide</strong>
+    <div class="guide">
+        <div>🌸 0–30 min — Light pink</div>
+        <div>🌷 30–60 min — Soft pink</div>
+        <div>💕 1–2 hours — Medium pink</div>
+        <div>💗 2–3 hours — Deep pink</div>
+        <div>🌺 3+ hours — Dark pink</div>
+    </div>
+</section>
+
+<div style="text-align:right">
+    <button class="reset" id="reset">Reset today's data</button>
+</div>
+
+</div>
+
+<script>
+
+// DATE AND STORAGE
+
+let today = getDateKey();
+
+function getDateKey() {
+    const d = new Date();
+    return d.getFullYear() + "-" +
+        String(d.getMonth() + 1).padStart(2, "0") + "-" +
+        String(d.getDate()).padStart(2, "0");
+}
+
+function storageKey() {
+    return "pink-study-" + today;
+}
+
+// STUDY DATA
+
+let elapsed = 0;
+let sessions = [];
+let started = null;
+let running = false;
+let interval = null;
+
+// LOAD SAVED DATA
+
+function loadData() {
+    const saved = localStorage.getItem(storageKey());
+
+    if (saved) {
+        try {
+            const data = JSON.parse(saved);
+            elapsed = data.elapsed || 0;
+            sessions = data.sessions || [];
+        } catch {
+            elapsed = 0;
+            sessions = [];
+        }
+    } else {
+        elapsed = 0;
+        sessions = [];
+    }
+}
+
+// SAVE DATA
+
+function saveData() {
+    localStorage.setItem(storageKey(), JSON.stringify({
+        elapsed: elapsed,
+        sessions: sessions
+    }));
+}
+
+// TIMER FORMATTING
+
+function formatTime(seconds) {
+    seconds = Math.floor(seconds);
+
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const remaining = seconds % 60;
+
+    return [
+        String(hours).padStart(2, "0"),
+        String(minutes).padStart(2, "0"),
+        String(remaining).padStart(2, "0")
+    ].join(":");
+}
+
+function readableTime(seconds) {
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+
+    if (hours > 0) return `${hours}h ${minutes}m`;
+    return `${minutes} min`;
+}
+
+// CURRENT TOTAL
+
+function getTotal() {
+    return elapsed + (
+        running ? (Date.now() - started) / 1000 : 0
+    );
+}
+
+// START TIMER
+
+function startTimer() {
+    if (running) return;
+
+    checkNewDay();
+
+    running = true;
+    started = Date.now();
+
+    interval = setInterval(updateDisplay, 250);
+
+    updateDisplay();
+}
+
+// STOP TIMER
+
+function stopTimer() {
+    if (!running) return;
+
+    const end = Date.now();
+    const duration = (end - started) / 1000;
+
+    elapsed += duration;
+
+    sessions.push({
+        start: new Date(started).toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit"
+        }),
+
+        end: new Date(end).toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit"
+        }),
+
+        duration: duration
+    });
+
+    running = false;
+    started = null;
+
+    clearInterval(interval);
+
+    saveData();
+    updateDisplay();
+
+    document.getElementById("notice").textContent =
+        "Session saved! Your time has been added. ♡";
+}
+
+// PINK COLOR LEVELS
+
+function getPink(seconds) {
+    if (seconds < 1800)
+        return ["#f5dce7", "Light pink", "#fff0f5"];
+
+    if (seconds < 3600)
+        return ["#eeb2ca", "Soft pink", "#fce6ef"];
+
+    if (seconds < 7200)
+        return ["#e78eaf", "Medium pink", "#f9dce8"];
+
+    if (seconds < 10800)
+        return ["#d96896", "Deep pink", "#f6d1e0"];
+
+    return ["#bd477b", "Dark pink", "#f0c2d7"];
+}
+
+// UPDATE WEBSITE
+
+function updateDisplay() {
+    const total = getTotal();
+    const pink = getPink(total);
+
+    document.getElementById("clock").textContent =
+        formatTime(total);
+
+    document.getElementById("date").textContent =
+        new Date(today + "T12:00:00").toLocaleDateString(
+            undefined,
+            { month: "short", day: "numeric", year: "numeric" }
+        );
+
+    document.getElementById("status").textContent =
+        running ? "♡ You are studying" : "Ready when you are";
+
+    document.getElementById("total").textContent =
+        readableTime(total);
+
+    document.getElementById("level").textContent =
+        pink[1];
+
+    document.getElementById("hero").style.background =
+        pink[2];
+
+    document.getElementById("clock").style.color =
+        pink[0];
+
+    document.getElementById("progress").style.background =
+        pink[0];
+
+    document.getElementById("progress").style.width =
+        Math.min(100, total / 7200 * 100) + "%";
+
+    document.getElementById("start").disabled = running;
+    document.getElementById("stop").disabled = !running;
+
+    document.getElementById("count").textContent =
+        sessions.length + (running ? 1 : 0);
+
+    const longest = Math.max(
+        0,
+        ...sessions.map(s => s.duration),
+        running ? total - elapsed : 0
+    );
+
+    document.getElementById("longest").textContent =
+        readableTime(longest);
+
+    const sessionList = document.getElementById("sessions");
+
+    if (sessions.length === 0) {
+        sessionList.innerHTML =
+            '<p class="muted">No study sessions yet. Start your first one! ♡</p>';
+    } else {
+        sessionList.innerHTML = sessions.slice().reverse().map(s => `
+            <div class="session">
+                <span>${s.start} – ${s.end}</span>
+                <strong>${readableTime(s.duration)}</strong>
+            </div>
+        `).join("");
+    }
+}
+
+// AUTOMATICALLY HANDLE A NEW DAY
+
+function checkNewDay() {
+    if (getDateKey() !== today) {
+        if (running) stopTimer();
+
+        today = getDateKey();
+        elapsed = 0;
+        sessions = [];
+
+        loadData();
+    }
+}
+
+// BUTTONS
+
+document.getElementById("start")
+    .addEventListener("click", startTimer);
+
+document.getElementById("stop")
+    .addEventListener("click", stopTimer);
+
+// RESET DAILY DATA
+
+document.getElementById("reset")
+    .addEventListener("click", () => {
+
+        if (!confirm("Reset all study time for today?")) return;
+
+        if (running) {
+            running = false;
+            started = null;
+            clearInterval(interval);
+        }
+
+        elapsed = 0;
+        sessions = [];
+
+        saveData();
+        updateDisplay();
+    });
+
+// INITIALIZE
+
+loadData();
+updateDisplay();
+
+setInterval(() => {
+    checkNewDay();
+    updateDisplay();
+}, 1000);
+
+</script>
+</body>
+</html>
