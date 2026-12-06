@@ -7,9 +7,7 @@
 <title>Pink Study Tracker ♡</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -20,7 +18,7 @@ body {
 }
 
 .container {
-    max-width: 550px;
+    max-width: 600px;
     margin: auto;
 }
 
@@ -31,10 +29,8 @@ header {
     margin-bottom: 25px;
 }
 
-h1 {
-    font-size: 27px;
-    margin: 5px 0;
-}
+h1 { font-size: 27px; margin: 5px 0; }
+h2 { font-size: 23px; }
 
 .subtitle, .muted {
     color: #a77e90;
@@ -76,6 +72,11 @@ button:disabled {
     cursor: not-allowed;
 }
 
+button:focus-visible {
+    outline: 3px solid #d8789b;
+    outline-offset: 3px;
+}
+
 #start {
     background: #d8789b;
     color: white;
@@ -92,9 +93,7 @@ button:disabled {
     gap: 12px;
 }
 
-.buttons button {
-    flex: 1;
-}
+.buttons button { flex: 1; }
 
 .stats {
     display: grid;
@@ -128,7 +127,7 @@ button:disabled {
     height: 100%;
     width: 0%;
     background: #e9afc5;
-    transition: width 0.4s, background 0.4s;
+    transition: width .4s, background .4s;
 }
 
 .session {
@@ -139,9 +138,7 @@ button:disabled {
     font-size: 13px;
 }
 
-.session:last-child {
-    border-bottom: none;
-}
+.session:last-child { border-bottom: none; }
 
 .guide {
     font-size: 13px;
@@ -155,17 +152,158 @@ button:disabled {
     padding: 5px;
     font-size: 12px;
 }
+
+.calendar-button {
+    width: 100%;
+    margin-top: 15px;
+    background: #f7e0e9;
+    color: #96516e;
+}
+
+.hidden { display: none !important; }
+
+/* CALENDAR */
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.month-navigation {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.month-navigation button {
+    padding: 9px 13px;
+    background: #f8e5ed;
+    color: #92516c;
+}
+
+#monthTitle {
+    min-width: 125px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.weekday {
+    text-align: center;
+    font-size: 11px;
+    color: #a77e90;
+    padding: 8px 0;
+    font-weight: bold;
+}
+
+.day {
+    min-width: 0;
+    min-height: 76px;
+    border: 1px solid #f2e3e9;
+    border-radius: 10px;
+    background: white;
+    padding: 7px 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    text-align: center;
+}
+
+.day.empty {
+    visibility: hidden;
+}
+
+.day.today {
+    border: 2px solid #d8789b;
+}
+
+.day-number {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.day-time {
+    font-size: 10px;
+    line-height: 1.3;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.day.future {
+    opacity: .4;
+}
+
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: #92677a;
+}
+
+.legend-color {
+    width: 13px;
+    height: 13px;
+    border-radius: 4px;
+}
+
+.back-button {
+    background: #f5dce7;
+    color: #92516c;
+    margin-bottom: 15px;
+}
+
+.month-summary {
+    background: #fff0f5;
+    padding: 15px;
+    border-radius: 13px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media(max-width: 420px) {
+    body { padding: 20px 10px; }
+    .day { min-height: 65px; }
+    .day-time { font-size: 9px; }
+    .calendar-grid { gap: 4px; }
+    .day { border-radius: 7px; }
+}
 </style>
 </head>
 
 <body>
+
 <div class="container">
+
+<!-- MAIN STUDY TRACKER -->
+
+<div id="mainPage">
 
 <header>
     <div>
         <div class="subtitle">YOUR LITTLE STUDY SPACE</div>
         <h1>study tracker ♡</h1>
     </div>
+
     <div style="text-align:right">
         <div class="subtitle">TODAY</div>
         <div id="date"></div>
@@ -173,6 +311,7 @@ button:disabled {
 </header>
 
 <section class="panel timer" id="hero">
+
     <div id="status" class="muted">Ready when you are</div>
 
     <div id="clock">00:00:00</div>
@@ -190,6 +329,7 @@ button:disabled {
 </section>
 
 <section class="panel">
+
     <div style="display:flex;justify-content:space-between">
         <strong>Today's progress</strong>
         <span id="level">Light pink</span>
@@ -201,12 +341,12 @@ button:disabled {
         <div id="progress"></div>
     </div>
 
-    <div class="muted">
-        Daily goal: 2 hours
-    </div>
+    <div class="muted">Daily goal: 2 hours</div>
+
 </section>
 
 <div class="stats">
+
     <div class="stat">
         <div class="muted">Study sessions</div>
         <strong id="count">0</strong>
@@ -216,17 +356,23 @@ button:disabled {
         <div class="muted">Longest session</div>
         <strong id="longest">0 min</strong>
     </div>
+
 </div>
 
 <section class="panel">
+
     <strong>Today's sessions ♡</strong>
+
     <div id="sessions" style="margin-top:12px">
         <p class="muted">No study sessions yet.</p>
     </div>
+
 </section>
 
 <section class="panel">
+
     <strong>Pink progress guide</strong>
+
     <div class="guide">
         <div>🌸 0–30 min — Light pink</div>
         <div>🌷 30–60 min — Soft pink</div>
@@ -234,6 +380,11 @@ button:disabled {
         <div>💗 2–3 hours — Deep pink</div>
         <div>🌺 3+ hours — Dark pink</div>
     </div>
+
+    <button class="calendar-button" id="openCalendar">
+        ♡ See past study days
+    </button>
+
 </section>
 
 <div style="text-align:right">
@@ -242,22 +393,105 @@ button:disabled {
 
 </div>
 
+
+<!-- CALENDAR PAGE -->
+
+<div id="calendarPage" class="hidden">
+
+    <button class="back-button" id="backButton">
+        ← Back to study tracker
+    </button>
+
+    <header>
+        <div>
+            <div class="subtitle">YOUR STUDY HISTORY</div>
+            <h1>study calendar ♡</h1>
+        </div>
+    </header>
+
+    <section class="panel">
+
+        <div class="calendar-header">
+
+            <div class="month-navigation">
+                <button id="prevMonth">←</button>
+                <div id="monthTitle"></div>
+                <button id="nextMonth">→</button>
+            </div>
+
+        </div>
+
+        <div class="month-summary">
+            <strong>Monthly summary</strong>
+            <div id="monthHours">Total study time: 0 hours</div>
+            <div id="monthDays">Study days: 0</div>
+        </div>
+
+        <div class="calendar-grid" id="calendar">
+
+        </div>
+
+        <div class="calendar-legend">
+
+            <div class="legend-item">
+                <span class="legend-color" style="background:white;border:1px solid #eadce2"></span>
+                No studying
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-color" style="background:#f5dce7"></span>
+                Light
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-color" style="background:#eeb2ca"></span>
+                Soft
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-color" style="background:#e78eaf"></span>
+                Medium
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-color" style="background:#d96896"></span>
+                Deep
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-color" style="background:#bd477b"></span>
+                Dark
+            </div>
+
+        </div>
+
+    </section>
+
+    <p class="muted" style="text-align:center">
+        Every little study session counts. ♡
+    </p>
+
+</div>
+
+</div>
+
+
 <script>
 
 // DATE AND STORAGE
 
 let today = getDateKey();
 
-function getDateKey() {
-    const d = new Date();
-    return d.getFullYear() + "-" +
-        String(d.getMonth() + 1).padStart(2, "0") + "-" +
-        String(d.getDate()).padStart(2, "0");
+function getDateKey(date = new Date()) {
+    return date.getFullYear() + "-" +
+        String(date.getMonth() + 1).padStart(2, "0") + "-" +
+        String(date.getDate()).padStart(2, "0");
 }
 
-function storageKey() {
-    return "pink-study-" + today;
+function storageKey(date = today) {
+    return "pink-study-" + date;
 }
+
 
 // STUDY DATA
 
@@ -267,38 +501,51 @@ let started = null;
 let running = false;
 let interval = null;
 
+
 // LOAD SAVED DATA
 
 function loadData() {
+
     const saved = localStorage.getItem(storageKey());
 
     if (saved) {
+
         try {
             const data = JSON.parse(saved);
+
             elapsed = data.elapsed || 0;
             sessions = data.sessions || [];
+
         } catch {
             elapsed = 0;
             sessions = [];
         }
+
     } else {
+
         elapsed = 0;
         sessions = [];
+
     }
 }
+
 
 // SAVE DATA
 
 function saveData() {
+
     localStorage.setItem(storageKey(), JSON.stringify({
         elapsed: elapsed,
         sessions: sessions
     }));
+
 }
 
-// TIMER FORMATTING
+
+// TIME FORMATTING
 
 function formatTime(seconds) {
+
     seconds = Math.floor(seconds);
 
     const hours = Math.floor(seconds / 3600);
@@ -310,27 +557,39 @@ function formatTime(seconds) {
         String(minutes).padStart(2, "0"),
         String(remaining).padStart(2, "0")
     ].join(":");
+
 }
 
+
 function readableTime(seconds) {
+
     const hours = Math.floor(seconds / 3600);
     const minutes = Math.floor((seconds % 3600) / 60);
 
-    if (hours > 0) return `${hours}h ${minutes}m`;
+    if (hours > 0) {
+        return `${hours}h ${minutes}m`;
+    }
+
     return `${minutes} min`;
+
 }
+
 
 // CURRENT TOTAL
 
 function getTotal() {
+
     return elapsed + (
         running ? (Date.now() - started) / 1000 : 0
     );
+
 }
+
 
 // START TIMER
 
 function startTimer() {
+
     if (running) return;
 
     checkNewDay();
@@ -341,11 +600,14 @@ function startTimer() {
     interval = setInterval(updateDisplay, 250);
 
     updateDisplay();
+
 }
+
 
 // STOP TIMER
 
 function stopTimer() {
+
     if (!running) return;
 
     const end = Date.now();
@@ -354,6 +616,7 @@ function stopTimer() {
     elapsed += duration;
 
     sessions.push({
+
         start: new Date(started).toLocaleTimeString([], {
             hour: "2-digit",
             minute: "2-digit"
@@ -365,6 +628,7 @@ function stopTimer() {
         }),
 
         duration: duration
+
     });
 
     running = false;
@@ -377,11 +641,14 @@ function stopTimer() {
 
     document.getElementById("notice").textContent =
         "Session saved! Your time has been added. ♡";
+
 }
+
 
 // PINK COLOR LEVELS
 
 function getPink(seconds) {
+
     if (seconds < 1800)
         return ["#f5dce7", "Light pink", "#fff0f5"];
 
@@ -395,11 +662,14 @@ function getPink(seconds) {
         return ["#d96896", "Deep pink", "#f6d1e0"];
 
     return ["#bd477b", "Dark pink", "#f0c2d7"];
+
 }
 
-// UPDATE WEBSITE
+
+// UPDATE MAIN PAGE
 
 function updateDisplay() {
+
     const total = getTotal();
     const pink = getPink(total);
 
@@ -451,31 +721,45 @@ function updateDisplay() {
     const sessionList = document.getElementById("sessions");
 
     if (sessions.length === 0) {
+
         sessionList.innerHTML =
-            '<p class="muted">No study sessions yet. Start your first one! ♡</p>';
+            '<p class="muted">No study sessions yet.</p>';
+
     } else {
+
         sessionList.innerHTML = sessions.slice().reverse().map(s => `
             <div class="session">
                 <span>${s.start} – ${s.end}</span>
                 <strong>${readableTime(s.duration)}</strong>
             </div>
         `).join("");
+
     }
+
 }
 
-// AUTOMATICALLY HANDLE A NEW DAY
+
+// NEW DAY CHECK
 
 function checkNewDay() {
+
     if (getDateKey() !== today) {
+
         if (running) stopTimer();
 
         today = getDateKey();
+
         elapsed = 0;
         sessions = [];
 
         loadData();
+
+        updateDisplay();
+
     }
+
 }
+
 
 // BUTTONS
 
@@ -485,6 +769,7 @@ document.getElementById("start")
 document.getElementById("stop")
     .addEventListener("click", stopTimer);
 
+
 // RESET DAILY DATA
 
 document.getElementById("reset")
@@ -493,9 +778,12 @@ document.getElementById("reset")
         if (!confirm("Reset all study time for today?")) return;
 
         if (running) {
+
             running = false;
             started = null;
+
             clearInterval(interval);
+
         }
 
         elapsed = 0;
@@ -503,18 +791,294 @@ document.getElementById("reset")
 
         saveData();
         updateDisplay();
+
     });
+
+
+// ==================================
+// CALENDAR FUNCTIONALITY
+// ==================================
+
+// CURRENT CALENDAR MONTH
+
+let calendarDate = new Date();
+calendarDate.setDate(1);
+
+
+// OPEN AND CLOSE CALENDAR
+
+document.getElementById("openCalendar")
+    .addEventListener("click", () => {
+
+        document.getElementById("mainPage").classList.add("hidden");
+
+        document.getElementById("calendarPage").classList.remove("hidden");
+
+        calendarDate = new Date();
+        calendarDate.setDate(1);
+
+        renderCalendar();
+
+    });
+
+
+document.getElementById("backButton")
+    .addEventListener("click", () => {
+
+        document.getElementById("calendarPage").classList.add("hidden");
+
+        document.getElementById("mainPage").classList.remove("hidden");
+
+        updateDisplay();
+
+    });
+
+
+// MONTH NAVIGATION
+
+document.getElementById("prevMonth")
+    .addEventListener("click", () => {
+
+        calendarDate.setMonth(calendarDate.getMonth() - 1);
+
+        renderCalendar();
+
+    });
+
+
+document.getElementById("nextMonth")
+    .addEventListener("click", () => {
+
+        const next = new Date(calendarDate);
+        next.setMonth(next.getMonth() + 1);
+
+        const current = new Date();
+        current.setDate(1);
+
+        if (next <= current) {
+
+            calendarDate = next;
+
+            renderCalendar();
+
+        }
+
+    });
+
+
+// GET STUDY TIME FOR ANY DATE
+
+function getDayTotal(dateKey) {
+
+    let data = localStorage.getItem(storageKey(dateKey));
+
+    let total = 0;
+
+    if (data) {
+
+        try {
+
+            const parsed = JSON.parse(data);
+
+            total = parsed.elapsed || 0;
+
+        } catch {
+
+            total = 0;
+
+        }
+
+    }
+
+    // Include the active session for today
+
+    if (dateKey === today && running) {
+
+        total += (Date.now() - started) / 1000;
+
+    }
+
+    return total;
+
+}
+
+
+// RENDER CALENDAR
+
+function renderCalendar() {
+
+    const year = calendarDate.getFullYear();
+    const month = calendarDate.getMonth();
+
+    const firstDay = new Date(year, month, 1).getDay();
+
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    document.getElementById("monthTitle").textContent =
+        calendarDate.toLocaleDateString("en-US", {
+            month: "long",
+            year: "numeric"
+        });
+
+
+    const calendar = document.getElementById("calendar");
+
+    calendar.innerHTML = "";
+
+    // WEEKDAY HEADINGS
+
+    const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    weekdays.forEach(day => {
+
+        const heading = document.createElement("div");
+
+        heading.className = "weekday";
+        heading.textContent = day;
+
+        calendar.appendChild(heading);
+
+    });
+
+
+    // EMPTY BOXES BEFORE FIRST DAY
+
+    for (let i = 0; i < firstDay; i++) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "day empty";
+
+        calendar.appendChild(empty);
+
+    }
+
+
+    // MONTH DAYS
+
+    let monthlyTotal = 0;
+    let studyDays = 0;
+
+    for (let day = 1; day <= daysInMonth; day++) {
+
+        const date = new Date(year, month, day);
+
+        const key = getDateKey(date);
+
+        const seconds = getDayTotal(key);
+
+        const isFuture = date > new Date(
+            new Date().getFullYear(),
+            new Date().getMonth(),
+            new Date().getDate()
+        );
+
+        const pink = getPink(seconds);
+
+        const box = document.createElement("div");
+
+        box.className = "day";
+
+        if (key === getDateKey()) {
+            box.classList.add("today");
+        }
+
+        if (isFuture) {
+            box.classList.add("future");
+        }
+
+        // NO STUDY TIME = WHITE BOX
+
+        if (seconds > 0) {
+
+            box.style.background = pink[0];
+            box.style.borderColor = pink[0];
+
+            monthlyTotal += seconds;
+            studyDays++;
+
+        } else {
+
+            box.style.background = "white";
+
+        }
+
+
+        const number = document.createElement("div");
+
+        number.className = "day-number";
+        number.textContent = day;
+
+        box.appendChild(number);
+
+
+        // DISPLAY TOTAL HOURS AND MINUTES
+
+        if (seconds > 0) {
+
+            const time = document.createElement("div");
+
+            time.className = "day-time";
+
+            time.style.color =
+                seconds >= 7200 ? "white" : "#82445e";
+
+            time.textContent = readableTime(seconds);
+
+            box.appendChild(time);
+
+        }
+
+
+        box.title = date.toLocaleDateString() +
+            ": " + readableTime(seconds) + " studied";
+
+        calendar.appendChild(box);
+
+    }
+
+
+    // MONTHLY SUMMARY
+
+    document.getElementById("monthHours").textContent =
+        "Total study time: " + readableTime(monthlyTotal);
+
+    document.getElementById("monthDays").textContent =
+        "Study days: " + studyDays;
+
+
+    // DISABLE FUTURE MONTH NAVIGATION
+
+    const next = document.getElementById("nextMonth");
+
+    const current = new Date();
+
+    next.disabled =
+        year === current.getFullYear() &&
+        month === current.getMonth();
+
+}
+
 
 // INITIALIZE
 
 loadData();
+
 updateDisplay();
 
 setInterval(() => {
+
     checkNewDay();
+
     updateDisplay();
+
+    if (!document.getElementById("calendarPage").classList.contains("hidden")) {
+        renderCalendar();
+    }
+
 }, 1000);
 
 </script>
+
 </body>
 </html>
